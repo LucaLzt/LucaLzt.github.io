@@ -1,0 +1,66 @@
+---
+import { Code, Layers, Terminal, Cpu } from 'lucide-astro';
+
+const SKILLS = [
+  { category: "Lenguajes", items: ["Java 17/21", "Kotlin", "C", "SQL"], icon: Code },
+  { category: "Frameworks", items: ["Spring Boot 3", "Spring Modulith", "Spring Security", "JPA"], icon: Layers },
+  { category: "Infra & Tools", items: ["Docker", "Testcontainers", "MinIO", "Git", "Maven"], icon: Terminal },
+  { category: "Arquitectura", items: ["Hexagonal (Ports & Adapters)", "Vertical Slicing", "C4 Model", "DDD"], icon: Cpu }
+];
+---
+
+<section id="sobre-mi" class="min-h-screen flex items-center py-24 bg-slate-900/30">
+  <div class="container mx-auto px-6">
+    <div class="flex flex-col md:flex-row gap-16 items-start">
+      
+      {/* Bio Text */}
+      <div class="md:w-3/5">
+        <h3 class="flex items-center gap-2 text-3xl font-bold text-slate-100 mb-8">
+          <span class="text-emerald-400 font-mono">01.</span> Sobre mí
+        </h3>
+        <div class="space-y-4 text-slate-400 leading-relaxed text-lg">
+          <p>
+            Soy un apasionado por la estructura detrás del código. Actualmente estoy cursando la 
+            <strong class="text-emerald-400"> Licenciatura en Sistemas en la UNLa</strong>, 
+            donde estoy próximo a obtener mi título intermedio de Técnico Programador Universitario.
+          </p>
+          <p>
+            Mi enfoque principal es el desarrollo <strong class="text-slate-200">Backend</strong>. 
+            Me distingo por no solo implementar funcionalidades, sino por analizar el producto y diseñar 
+            soluciones mantenibles utilizando patrones como <strong class="text-slate-200">Spring Modulith</strong> y 
+            <strong class="text-slate-200"> Arquitectura Hexagonal</strong>.
+          </p>
+          <p>
+            Creo firmemente en la documentación técnica (ADRs, C4 Model) como herramienta de comunicación 
+            y en el testing automatizado (Testcontainers) como garantía de calidad.
+          </p>
+        </div>
+      </div>
+      
+      {/* Skills Grid */}
+      <div id="skills" class="md:w-2/5 w-full">
+         <h3 class="flex items-center gap-2 text-xl font-bold text-slate-100 mb-6">
+          Stack Tecnológico
+        </h3>
+        <div class="grid grid-cols-1 gap-4">
+          {SKILLS.map((skill) => (
+            <div class="bg-slate-800/50 p-4 rounded-lg border border-slate-700 hover:border-emerald-500/50 transition-colors group">
+              <div class="flex items-center gap-3 mb-3 text-emerald-400 group-hover:text-emerald-300 transition-colors">
+                <skill.icon class="w-5 h-5" />
+                <h4 class="font-mono font-semibold text-slate-200">{skill.category}</h4>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                {skill.items.map((item) => (
+                  <span class="text-xs font-mono bg-emerald-900/20 text-emerald-300 px-2 py-1 rounded border border-emerald-900/30">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>

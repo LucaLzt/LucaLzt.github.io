@@ -1,0 +1,76 @@
+---
+import { Github, Linkedin, ChevronDown, FileDown } from 'lucide-astro';
+---
+
+<section id="hero" class="min-h-screen flex items-center pt-16 relative overflow-hidden">
+    {/* Background Decorative Elements */}
+    <div class="absolute top-1/4 right-0 w-96 h-96 bg-emerald-600/10 rounded-full blur-3xl -z-10"></div>
+    <div class="absolute bottom-1/4 left-0 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl -z-10"></div>
+
+    <div class="container mx-auto px-6">
+      <div class="flex flex-col-reverse md:flex-row items-center justify-center gap-6">
+        
+        {/* Text Content */}
+        <div class="text-center md:text-left max-w-2xl">
+          <p class="text-emerald-400 font-mono mb-4">Hola, mi nombre es</p>
+          <h1 class="text-4xl md:text-6xl font-bold text-slate-100 mb-4 tracking-tight">
+            Luca Nicolás Lazarte.
+          </h1>
+          <h2 class="text-3xl md:text-5xl font-bold text-slate-400 mb-8">
+            Ingeniería de Software & Backend.
+          </h2>
+          <p class="text-lg text-slate-400 leading-relaxed mb-10 max-w-xl mx-auto md:mx-0">
+            Estudiante avanzado de Sistemas enfocado en construir arquitecturas robustas y escalables. 
+            Especialista en <span class="text-emerald-400 font-semibold">Java & Spring Boot</span>, con experiencia en 
+            sistemas distribuidos modulares y buenas prácticas de diseño.
+          </p>
+          
+          <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+            <a 
+              href="#trayectoria"
+              class="px-6 py-3 bg-emerald-600 text-white rounded hover:bg-emerald-700 transition-all font-medium flex items-center gap-2"
+            >
+              Ver Trayectoria <ChevronDown class="w-4 h-4" />
+            </a>
+            <a 
+              href="/CV_Luca_Lazarte_Publico.pdf" 
+              download="CV_Luca_Lazarte_Backend.pdf"
+              class="px-6 py-3 border border-emerald-500/50 text-emerald-400 rounded hover:bg-emerald-500/10 transition-colors flex items-center gap-2"
+            >
+               <FileDown class="w-4 h-4" /> CV
+            </a>
+            <a 
+              href="https://github.com/LucaLzt" 
+              target="_blank" 
+              rel="noreferrer"
+              class="px-6 py-3 border border-slate-700 text-slate-300 rounded hover:border-emerald-500 hover:text-emerald-400 transition-all flex items-center gap-2"
+            >
+               <Github class="w-4 h-4" /> GitHub
+            </a>
+            <a 
+              href="https://linkedin.com/in/luca-lazarte" 
+              target="_blank" 
+              rel="noreferrer"
+              class="px-6 py-3 border border-slate-700 text-slate-300 rounded hover:border-blue-500 hover:text-blue-400 transition-all flex items-center gap-2"
+            >
+               <Linkedin class="w-4 h-4" /> LinkedIn
+            </a>
+          </div>
+        </div>
+
+        {/* Profile Image */}
+        <div class="relative group">
+           {/* Decorative border effect */}
+          <div class="absolute -inset-1 bg-gradient-to-tr from-emerald-500 to-blue-600 rounded-2xl opacity-75 blur group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+          <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden border-2 border-slate-800 bg-slate-900">
+            <img 
+              src="/Foto-CV.jpg" 
+              alt="Luca Nicolás Lazarte" 
+              class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+        </div>
+
+      </div>
+    </div>
+</section>

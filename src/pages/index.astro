@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Experience from '../components/Experience.astro';
+import ProjectsGrid from '../components/ProjectsGrid.astro';
+import { Mail } from 'lucide-astro';
+---
+
+<Layout title="Luca Lazarte | Backend Developer">
+  <main class="w-full">
+    
+    <Hero />
+    <About />
+    <Experience />
+    <ProjectsGrid />
+
+    {/* Footer / Contact */}
+    <footer class="py-12 bg-slate-950 text-center border-t border-slate-900">
+      <div class="container mx-auto px-6">
+          <h2 class="text-3xl font-bold text-slate-100 mb-6">¿Hablamos?</h2>
+          <p class="text-slate-400 mb-8 max-w-lg mx-auto">
+              Actualmente estoy buscando oportunidades como <strong>Desarrollador Junior / Trainee</strong> para aplicar mis conocimientos 
+              en proyectos reales y seguir creciendo profesionalmente.
+          </p>
+          <div class="flex justify-center gap-6 mb-12">
+              <a 
+                  href="mailto:luca.lazarte05@gmail.com"
+                  class="flex items-center gap-2 text-slate-300 hover:text-emerald-400 transition-colors"
+              >
+                  <Mail class="w-5 h-5" /> luca.lazarte05@gmail.com
+              </a>
+          </div>
+          
+          <p class="text-slate-600 text-sm font-mono">
+              Construido con Astro & Tailwind CSS
+          </p>
+      </div>
+    </footer>
+
+  </main>
+</Layout>

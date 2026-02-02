@@ -1,0 +1,99 @@
+---
+import { Briefcase, GraduationCap } from 'lucide-astro';
+
+const EXPERIENCES = [
+  {
+    role: "Backend Developer Lead",
+    company: "Startup (Proyecto en desarrollo)",
+    period: "Nov 2025 - Presente",
+    desc: "Liderazgo técnico en el desarrollo del núcleo del sistema. Responsable de la definición de arquitectura y estándares de código.",
+    tags: ["Java 21", "Spring Boot 3", "Docker", "MinIO"],
+    points: [
+      "Diseño e implementación de Arquitectura Hexagonal y Vertical Slicing.",
+      "Contenerización de servicios y bases de datos para entornos de desarrollo.",
+      "Toma de decisiones arquitectónicas clave para la escalabilidad del MVP."
+    ]
+  }
+];
+---
+
+<section id="trayectoria" class="min-h-screen flex flex-col justify-center py-24">
+  <div class="container mx-auto px-6">
+    <h3 class="flex items-center gap-2 text-3xl font-bold text-slate-100 mb-12">
+      <span class="text-emerald-400 font-mono">02.</span> Trayectoria
+    </h3>
+
+    <div class="grid md:grid-cols-2 gap-12">
+      
+      {/* Columna Experiencia */}
+      <div>
+        <h4 class="flex items-center gap-2 text-xl font-bold text-slate-200 mb-8 border-b border-slate-800 pb-2">
+          <Briefcase class="text-emerald-400 w-5 h-5"/> Experiencia Laboral
+        </h4>
+        <div class="relative border-l border-slate-800 ml-3 space-y-10">
+          {EXPERIENCES.map((exp) => (
+            <div class="relative pl-8 group">
+              {/* Timeline Dot */}
+              <span class="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-slate-900 group-hover:ring-emerald-900 transition-all"></span>
+              
+              <h5 class="text-2xl font-bold text-slate-100 mb-1">{exp.role}</h5>
+              <p class="text-emerald-400 font-mono text-base mb-2">{exp.company}</p>
+              <p class="text-slate-500 text-sm font-mono mb-6">{exp.period}</p>
+              
+              <p class="text-slate-400 text-base mb-6 leading-relaxed">
+                {exp.desc}
+              </p>
+              <ul class="space-y-3 mb-6">
+                {exp.points.map((point) => (
+                  <li class="text-sm text-slate-400 flex items-start gap-3">
+                    <span class="mt-1.5 w-1.5 h-1.5 bg-emerald-500 rounded-full flex-shrink-0"></span>
+                    {point}
+                  </li>
+                ))}
+              </ul>
+              <div class="flex flex-wrap gap-2">
+                {exp.tags.map((tag) => (
+                  <span class="text-sm font-mono bg-slate-800 text-slate-300 px-3 py-1 rounded border border-slate-700">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Columna Educación */}
+      <div>
+        <h4 class="flex items-center gap-2 text-xl font-bold text-slate-200 mb-8 border-b border-slate-800 pb-2">
+          <GraduationCap class="text-blue-400 w-5 h-5"/> Formación Académica
+        </h4>
+        <div class="relative border-l border-slate-800 ml-3 space-y-10">
+          <div class="relative pl-8 group">
+            <span class="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-blue-500 ring-4 ring-slate-900 group-hover:ring-blue-900 transition-all"></span>
+            
+            <h5 class="text-2xl font-bold text-slate-100 mb-1">Licenciatura en Sistemas</h5>
+            <p class="text-blue-400 font-mono text-base mb-2">Universidad Nacional de Lanús</p>
+            <p class="text-slate-500 text-sm font-mono mb-6">2023 - Presente</p>
+            
+            <p class="text-slate-400 text-base mb-6">
+              Próximo a obtener el título intermedio de Técnico Programador Universitario. Promedio destacado.
+            </p>
+            
+            <div class="bg-slate-900 p-5 rounded-lg border border-slate-800 hover:border-blue-500/30 transition-colors">
+              <p class="text-sm text-slate-300 font-semibold mb-3 uppercase tracking-wider">Materias Clave:</p>
+              <div class="grid grid-cols-1 gap-y-2 text-sm text-slate-500 font-mono">
+                <span>• Programación Concurrente</span>
+                <span>• Orientación a Objetos I y II</span>
+                <span>• Estructuras de Datos</span>
+                <span>• Ingeniería de Software</span>
+                <span>• Bases de Datos I</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

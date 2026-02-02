@@ -1,0 +1,105 @@
+---
+import { BookOpen, Shield, Database, ExternalLink } from 'lucide-astro';
+
+const PROJECTS = [
+  {
+    title: "LMS Platform (Spring Modulith)",
+    role: "Arquitectura & Desarrollo",
+    desc: "Plataforma educativa tipo Udemy diseñada con enfoque en Ingeniería de Software. Implementación de un Monolito Modular para garantizar límites estrictos entre dominios.",
+    tech: ["Spring Modulith", "Java 21", "Testcontainers", "PostgreSQL", "C4 Model"],
+    features: [
+      "Módulos desacoplados: Identity, Catalogue, Enrollment, Content",
+      "Testing de integración fiel a prod con Testcontainers",
+      "Documentación viva: ADRs y Diagramas C4 as Code"
+    ],
+    icon: BookOpen,
+    highlight: true,
+    link: "https://github.com/LucaLzt/OpenLearning" 
+  },
+  {
+    title: "Sistema de Autenticación Seguro",
+    role: "Proyecto Personal",
+    desc: "Implementación robusta de seguridad informática aplicada a servicios web. Diseño desacoplado para reutilización.",
+    tech: ["Spring Security 6", "JWT", "Java 17"],
+    features: [
+      "Refresh Tokens con rotación para evitar robo de sesiones",
+      "Protección RBAC a nivel de método",
+      "Lógica de seguridad agnóstica al framework"
+    ],
+    icon: Shield,
+    highlight: false,
+    link: "https://github.com/LucaLzt/jwt-ejemplo"
+  },
+  {
+    title: "Sistema de Turnos G-17",
+    role: "Proyecto Universitario",
+    desc: "API RESTful completa para la gestión de recursos y reservas. Documentación exhaustiva para consumo de clientes.",
+    tech: ["Spring Boot", "MySQL", "Swagger UI", "MVC"],
+    features: [
+      "API REST siguiendo principios Richardson",
+      "Documentación OpenAPI",
+      "Persistencia relacional optimizada"
+    ],
+    icon: Database,
+    highlight: false,
+    link: "https://github.com/LucaLzt/Turnos-G17"
+  }
+];
+---
+
+<section id="proyectos" class="min-h-screen flex flex-col justify-center py-24 bg-slate-900/30">
+  <div class="container mx-auto px-6">
+    <h3 class="flex items-center gap-2 text-3xl font-bold text-slate-100 mb-12">
+      <span class="text-emerald-400 font-mono">03.</span> Proyectos Destacados
+    </h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {PROJECTS.map((project) => (
+        <div 
+          class={`group relative bg-slate-900 p-8 rounded-lg border transition-all duration-300 hover:-translate-y-2 flex flex-col ${project.highlight ? 'border-slate-800 hover:border-emerald-500/40 hover:shadow-lg hover:shadow-emerald-900/10' : 'border-slate-800 hover:border-emerald-500/30'}`}
+        >
+          <div class="flex justify-between items-start mb-6">
+            <div class="p-3 bg-slate-800 rounded-lg group-hover:bg-slate-700 transition-colors text-emerald-400">
+              <project.icon class="w-6 h-6" />
+            </div>
+            <div class="flex gap-4">
+              {project.link !== "#" && (
+                <a href={project.link} target="_blank" rel="noreferrer" class="text-slate-400 hover:text-emerald-400 transition-colors">
+                  <ExternalLink class="w-5 h-5" />
+                </a>
+              )}
+            </div>
+          </div>
+
+          <h4 class="text-2xl font-bold text-slate-100 mb-2 group-hover:text-emerald-400 transition-colors">
+            {project.title}
+          </h4>
+          <span class="text-sm font-mono text-emerald-500 mb-4 block">
+            {project.role}
+          </span>
+
+          <p class="text-slate-400 text-base mb-6 flex-grow leading-relaxed">
+            {project.desc}
+          </p>
+
+          <ul class="mb-6 space-y-2">
+              {project.features.map((feat) => (
+                  <li class="text-sm text-slate-500 flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full flex-shrink-0"></span>
+                      {feat}
+                  </li>
+              ))}
+          </ul>
+
+          <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-slate-800/50">
+            {project.tech.map((t) => (
+              <span class="text-xs font-mono text-slate-300 bg-slate-800/50 px-2 py-1 rounded">
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
