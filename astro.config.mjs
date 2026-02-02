@@ -5,6 +5,9 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+
+  site: 'https://lucalzt.github.io',
+
   devToolbar: {
     enabled: false
   },
